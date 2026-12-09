@@ -1,0 +1,224 @@
+.services {
+    background: var(--ink);
+    color: var(--white);
+    padding: 8rem 0;
+    position: relative
+}
+
+.services::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0/100% 80px, linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0/80px 100%;
+    pointer-events: none
+}
+
+.services .container {
+    position: relative
+}
+
+.services_head {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3.5rem
+}
+
+.services h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.12;
+    margin-top: 1rem;
+    letter-spacing: -.01em
+}
+
+.services_head p:not(.eyebrow) {
+    color: rgba(255, 255, 255, .7)
+}
+
+.services_extras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.4rem
+}
+
+.services_extras li {
+    font-size: .8rem;
+    padding: .35rem .8rem;
+    border: 1px solid rgba(57, 183, 165, .5);
+    color: var(--teal)
+}
+
+.services_grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem
+}
+
+.card {
+    grid-column: span 2;
+    position: relative;
+    min-height: 460px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.6rem;
+    background: linear-gradient(160deg, var(--deep), var(--tech));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)
+}
+
+.card:nth-child(n+4) {
+    grid-column: span 3
+}
+
+.card_img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--ease)
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 34, 54, .92) 0, rgba(10, 34, 54, .1) 60%)
+}
+
+.card:hover .card_img {
+    transform: scale(1.07)
+}
+
+.card_n {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.6rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .7)
+}
+
+.card_title {
+    position: relative;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    border-left: 3px solid var(--teal);
+    padding-left: .9rem;
+    transition: opacity .3s
+}
+
+.card_panel {
+    position: absolute;
+    inset: 1rem;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    overflow: auto;
+    background: rgba(18, 59, 93, .94);
+    border-top: 3px solid var(--teal);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .45s var(--ease), transform .45s var(--ease)
+}
+
+.card_panel h3 {
+    font-size: 1.2rem;
+    color: var(--teal)
+}
+
+.card_panel p {
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .85)
+}
+
+.card_panel ul {
+    display: grid;
+    gap: .3rem;
+    font-size: .85rem
+}
+
+.card_panel li::before {
+    content: "▪ ";
+    color: var(--teal)
+}
+
+.card_cta {
+    margin-top: auto;
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--teal);
+    transition: transform .3s var(--ease)
+}
+
+.card:hover .card_panel,
+.card:focus-visible .card_panel {
+    opacity: 1;
+    transform: none
+}
+
+.card:hover .card_title,
+.card:focus-visible .card_title {
+    opacity: 0
+}
+
+.card:hover .card_cta {
+    transform: translateX(6px)
+}
+
+/* Táctil: sin hover, el panel se muestra siempre */
+@media(hover:none) {
+    .card_panel {
+        opacity: 1;
+        transform: none;
+        background: rgba(18, 59, 93, .88)
+    }
+
+    .card_title {
+        display: none
+    }
+}
+
+@media(max-width:1000px) {
+    .services_grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .card,
+    .card:nth-child(n+4) {
+        grid-column: span 1
+    }
+
+    .card:last-child {
+        grid-column: span 2
+    }
+}
+
+@media(max-width:860px) {
+    .services {
+        padding: 5rem 0
+    }
+
+    .services_head {
+        grid-template-columns: 1fr;
+        gap: 1.5rem
+    }
+}
+
+@media(max-width:640px) {
+    .services_grid {
+        grid-template-columns: 1fr
+    }
+
+    .card,
+    .card:last-child {
+        grid-column: span 1;
+        min-height: 420px
+    }
+}

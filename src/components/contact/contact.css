@@ -1,0 +1,106 @@
+.contact {
+    padding: 8rem 0;
+    background: linear-gradient(120deg, var(--ink), var(--deep));
+    color: var(--white)
+}
+
+.contact_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center
+}
+
+.contact h2 {
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.12;
+    margin: 1rem 0 1.2rem
+}
+
+.contact p:not(.eyebrow) {
+    color: rgba(255, 255, 255, .75)
+}
+
+.contact address {
+    font-style: normal;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-left: 3px solid var(--teal);
+    padding-left: 1.2rem
+}
+
+.contact address a {
+    font-size: 1.4rem;
+    font-weight: 700;
+    transition: color .3s
+}
+
+.contact address a:hover {
+    color: var(--teal)
+}
+
+.contact_form {
+    background: var(--white);
+    color: var(--ink);
+    padding: 2.2rem;
+    display: grid;
+    gap: 1rem;
+    border-top: 4px solid var(--teal)
+}
+
+.contact_fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+}
+
+.contact label {
+    display: grid;
+    gap: .35rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--steel)
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+    font: inherit;
+    font-size: .95rem;
+    padding: .7rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink);
+    background: var(--mist);
+    transition: border-color .3s, background .3s
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--white)
+}
+
+.contact_form .btn {
+    justify-content: center;
+    border: 0
+}
+
+@media(max-width:860px) {
+    .contact {
+        padding: 5rem 0
+    }
+
+    .contact_grid {
+        grid-template-columns: 1fr;
+        gap: 3rem
+    }
+
+    .contact_fields {
+        grid-template-columns: 1fr
+    }
+}

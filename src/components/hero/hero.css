@@ -1,0 +1,117 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: calc(var(--nav-h) + 4rem) 0 6rem;
+    background: var(--ink);
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero_photo {
+    position: absolute;
+    inset: 0 0 0 30%;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+    animation: photoIn 1.6s var(--ease) both
+}
+
+.hero_photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateY(calc(var(--scroll, 0)*-.08px));
+    filter: saturate(.8)
+}
+
+.hero_photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--ink) 0, rgba(10, 34, 54, .55) 45%, rgba(18, 59, 93, .25))
+}
+
+@keyframes photoIn {
+    from {
+        clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+        transform: scale(1.08)
+    }
+}
+
+.hero_ghost {
+    position: absolute;
+    right: -2%;
+    top: 12%;
+    font-size: clamp(10rem, 32vw, 30rem);
+    font-weight: 900;
+    line-height: .8;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(57, 183, 165, .35);
+    transform: translateY(calc(var(--scroll, 0)*.15px));
+    pointer-events: none;
+    user-select: none
+}
+
+.hero_content {
+    position: relative;
+    z-index: 2
+}
+
+.hero_title {
+    font-size: clamp(1.5rem, 6.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -.02em;
+    margin: 1.4rem 0 1.8rem;
+    max-width: 15ch
+}
+
+.hero_title .mask {
+    padding-bottom: .08em
+}
+
+.hero_title em {
+    font-style: normal;
+    color: var(--teal)
+}
+
+.hero_text {
+    max-width: 52ch;
+    color: rgba(255, 255, 255, .82);
+    font-size: 1.1rem;
+    margin-bottom: 2.2rem
+}
+
+.hero_line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden
+}
+
+.hero_line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 30%;
+    background: var(--teal);
+    animation: scan 4s var(--ease) infinite
+}
+
+@media(max-width:860px) {
+    .hero_photo {
+        inset: 0;
+        clip-path: none
+    }
+
+    .hero_photo::after {
+        background: rgba(10, 34, 54, .75)
+    }
+
+    .hero_title {
+        max-width: none
+    }
+}

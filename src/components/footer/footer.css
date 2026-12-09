@@ -1,0 +1,31 @@
+.footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, .6);
+    padding: 1.8rem 0;
+    font-size: .82rem;
+    border-top: 1px solid rgba(255, 255, 255, .08)
+}
+
+.footer_logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem
+}
+
+.footer_logo img {
+    width: 10rem;
+    height: 4rem
+}
+
+.footer_bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .6rem 2rem
+}
+
+.footer strong {
+    color: var(--white);
+    letter-spacing: .06em
+}
