@@ -58,7 +58,7 @@
 }
 
 .hero_title {
-    font-size: clamp(1.5rem, 6.2vw, 3.6rem);
+    font-size: clamp(1.5rem, 6.2vw, 3rem);
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -.02em;
