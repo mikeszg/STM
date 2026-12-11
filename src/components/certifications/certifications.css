@@ -1,31 +1,54 @@
 .certs {
     padding: 8rem 0;
-    background: var(--mist)
+    background: var(--mist);
+    overflow-x: clip; 
 }
 
 .certs_grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
-    align-items: center
+    align-items: center;
 }
 
-.certs_img {
+.certs_img,
+.certs_image {
+    position: relative;
     height: 420px;
-    margin-left: calc((100vw - min(var(--max), 100vw - 3rem))/-2);
+    margin-left: calc((100vw - min(var(--max), 100vw - 3rem)) / -2);
     background: linear-gradient(135deg, var(--tech), var(--teal));
-    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%)
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    overflow: hidden;
+}
+
+.certs_img img,
+.certs_image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.certs_img::after,
+.certs_image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--tech), var(--teal));
+    opacity: .18;
+    pointer-events: none;
 }
 
 .certs h2 {
     font-size: clamp(1.9rem, 3.4vw, 3rem);
     color: var(--deep);
     line-height: 1.12;
-    margin: 1rem 0 1.2rem
+    margin: 1rem 0 1.2rem;
 }
 
 .certs p:not(.eyebrow) {
-    color: var(--steel)
+    color: var(--steel);
 }
 
 .certs_row {
@@ -35,36 +58,42 @@
     margin-top: 2rem;
     font-weight: 700;
     color: var(--steel);
-    letter-spacing: .04em
+    letter-spacing: .04em;
 }
 
 .certs_iso {
     border: 2px solid var(--deep);
     color: var(--deep);
-    padding: .4rem .9rem
+    padding: .4rem .9rem;
 }
 
 .certs_row li {
-    transition: color .3s, transform .3s var(--ease)
+    transition: color .3s, transform .3s var(--ease);
 }
 
 .certs_row li:hover {
     color: var(--tech);
-    transform: translateY(-3px)
+    transform: translateY(-3px);
 }
 
-@media(max-width:860px) {
+.certs_row img {
+    height: 80px;
+    object-fit: contain;
+}
+
+@media (max-width: 860px) {
     .certs {
-        padding: 5rem 0
+        padding: 5rem 0;
     }
 
     .certs_grid {
         grid-template-columns: 1fr;
-        gap: 2.5rem
+        gap: 2.5rem;
     }
 
-    .certs_img {
+    .certs_img,
+    .certs_image {
         margin: 0;
-        height: 260px
+        height: 260px;
     }
 }

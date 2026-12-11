@@ -1,16 +1,19 @@
 import "./certifications.css";
-const iso = ["ISO 9001", "ISO 20000-1", "ISO 27001"],
-  aliados = ["Hanwha Vision", "Panduit", "Genetec"];
+import certImage from "../../assets/certifications/01.svg";
+import Gentec from "../../assets/certifications/genetec.svg";
+import Hanwha from "../../assets/certifications/hanwha.svg";
+import Panduit from "../../assets/certifications/panduit.svg";
+
+//const aliados = ["Hanwha Vision", "Panduit", "Genetec"];
+const aliados = [Gentec, Hanwha, Panduit];
+
 export default function Certifications() {
   return (
     <section id="certificaciones" className="certs">
       <div className="container certs_grid">
-        <div
-          className="certs_img"
-          data-reveal="left"
-          role="img"
-          aria-label="Alianzas y respaldo"
-        />
+        <div className="certs_image" data-reveal="left">
+          <img src={certImage} alt="Certificaciones y alianzas" />
+        </div>
         <div data-reveal="right">
           <p className="eyebrow">Certificaciones y alianzas</p>
           <h2>Calidad y respaldo en cada solución.</h2>
@@ -20,15 +23,10 @@ export default function Certifications() {
             proyectos.
           </p>
           <ul className="certs_row" data-stagger>
-            {iso.map((i) => (
-              <li key={i} className="certs_iso">
-                {i}
-              </li>
-            ))}
-          </ul>
-          <ul className="certs_row" data-stagger>
             {aliados.map((a) => (
-              <li key={a}>{a}</li>
+              <li key={a}>
+                <img src={a} alt="Certificación" />
+              </li>
             ))}
           </ul>
         </div>

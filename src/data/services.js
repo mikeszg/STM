@@ -14,9 +14,13 @@ export const services = [
   },
   {
     n: "02",
-    title: "CCTV y videovigilancia",
-    text: "Implementamos sistemas de videovigilancia que permiten monitorear instalaciones, prevenir incidentes y proteger activos y personal mediante soluciones de supervisión continua.",
-    items: [],
+    title: "Control de accesos",
+    text: "Implementamos sistemas inteligentes para administrar y restringir el ingreso a instalaciones y zonas específicas, de acuerdo con los niveles de autorización establecidos.",
+    items: [
+      "Sistemas biométricos",
+      "Lectores RFID",
+      "Torniquetes de seguridad",
+    ],
   },
   {
     n: "03",
@@ -33,13 +37,9 @@ export const services = [
   },
   {
     n: "04",
-    title: "Control de accesos",
-    text: "Implementamos sistemas inteligentes para administrar y restringir el ingreso a instalaciones y zonas específicas, de acuerdo con los niveles de autorización establecidos.",
-    items: [
-      "Sistemas biométricos",
-      "Lectores RFID",
-      "Torniquetes de seguridad",
-    ],
+    title: "CCTV y videovigilancia",
+    text: "Implementamos sistemas de videovigilancia que permiten monitorear instalaciones, prevenir incidentes y proteger activos y personal mediante soluciones de supervisión continua.",
+    items: [],
   },
   {
     n: "05",
