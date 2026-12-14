@@ -9,6 +9,7 @@ import useReveal from "./hooks/usereveal";
 import useParallax from "./hooks/useparallax";
 import Whystm from "./components/whystm/whystm";
 
+
 export default function App() {
   useReveal();
   useParallax();
