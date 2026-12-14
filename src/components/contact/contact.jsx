@@ -1,12 +1,40 @@
+import { useEffect, useRef } from "react";
 import "./contact.css";
-const f = [
-  ["nombre", "Nombre"],
-  ["empresa", "Empresa"],
-  ["email", "Correo electrónico"],
-  ["telefono", "Teléfono"],
-];
+
+const CALENDLY_URL =
+  "https://calendly.com/contacto-stmc/30min?hide_gdpr_banner=1&primary_color=0d9488";
+const SCRIPT_SRC = "https://assets.calendly.com/assets/external/widget.js";
 
 export default function Contact() {
+  const calendlyRef = useRef(null);
+
+  useEffect(() => {
+    const container = calendlyRef.current;
+
+    const init = () => {
+      container.innerHTML = ""; 
+      window.Calendly.initInlineWidget({
+        url: CALENDLY_URL,
+        parentElement: container,
+      });
+    };
+
+    if (window.Calendly) {
+      init();
+      return;
+    }
+
+    let script = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
+    if (!script) {
+      script = document.createElement("script");
+      script.src = SCRIPT_SRC;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+    script.addEventListener("load", init);
+    return () => script.removeEventListener("load", init);
+  }, []);
+
   return (
     <section id="contacto" className="contact">
       <div className="container contact_grid">
@@ -26,45 +54,10 @@ export default function Contact() {
             </span>
           </address>
         </div>
-        <form
-          className="contact_form"
-          data-reveal="right"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <div className="contact_fields">
-            {f.map(([id, l]) => (
-              <label key={id}>
-                {l} *
-                <input
-                  name={id}
-                  type={id === "email" ? "email" : "text"}
-                  required
-                />
-              </label>
-            ))}
-          </div>
-          <label>
-            Servicio de interés
-            <select name="servicio" defaultValue="">
-              <option value="" disabled>
-                Selecciona una opción
-              </option>
-              <option>Infraestructura y tecnología</option>
-              <option>CCTV y videovigilancia</option>
-              <option>Seguridad perimetral</option>
-              <option>Control de accesos</option>
-              <option>Detección y extinción de incendios</option>
-              <option>Otro</option>
-            </select>
-          </label>
-          <label>
-            Cuéntanos sobre tu proyecto *
-            <textarea name="mensaje" rows="4" required />
-          </label>
-          <button className="btn btn--primary" type="submit">
-            Enviar mensaje <span>→</span>
-          </button>
-        </form>
+
+        <div className="contact_calendly">
+          <div ref={calendlyRef} className="contact_calendly-widget" />
+        </div>
       </div>
     </section>
   );

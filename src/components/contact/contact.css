@@ -1,7 +1,8 @@
 .contact {
     padding: 8rem 0;
     background: linear-gradient(120deg, var(--ink), var(--deep));
-    color: var(--white)
+    color: var(--white);
+    margin-top: -1rem;
 }
 
 .contact_grid {
@@ -102,5 +103,31 @@
 
     .contact_fields {
         grid-template-columns: 1fr
+    }
+}
+
+.contact_grid > * {
+    min-width: 0;
+}
+
+.contact_calendly {
+    background: var(--white);
+    border-top: 4px solid var(--teal);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+}
+
+.contact_calendly-widget {
+    width: 100%;
+    height: 500px;
+}
+
+.contact_calendly-widget iframe {
+    display: block;
+    border: 0;
+}
+
+@media(max-width:860px) {
+    .contact_calendly-widget {
+        height: 1000px;
     }
 }

@@ -22,7 +22,7 @@ export default function App() {
         <Services />
         <Whystm />
         <Certifications />
-        {/* <Contact /> */}
+        <Contact />
       </main>
       <Footer />
     </>
