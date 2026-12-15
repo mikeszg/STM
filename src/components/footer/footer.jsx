@@ -11,6 +11,7 @@ export default function Footer() {
           <img src={Logo} alt="Logo STM" />
           </a>
         </div>
+        <a href="/privacidad.html">Aviso de privacidad</a>
         <span>Soluciones en Tecnología y Mantenimiento</span>
         <span>
           © {new Date().getFullYear()} STM. Todos los derechos reservados.

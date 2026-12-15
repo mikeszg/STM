@@ -1,0 +1,68 @@
+.priv {
+    background: var(--white);
+    min-height: 100vh;
+    padding: 5rem 0
+}
+
+.priv_wrap {
+    max-width: 820px
+}
+
+.priv_back {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+    color: var(--tech);
+    transition: transform .3s var(--ease)
+}
+
+.priv_back:hover {
+    transform: translateX(-5px)
+}
+
+.priv h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--deep);
+    line-height: 1.1;
+    margin: 1rem 0 .5rem
+}
+
+.priv_date {
+    color: var(--steel);
+    font-size: .9rem;
+    margin-bottom: 3rem
+}
+
+.priv_sec {
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--line)
+}
+
+.priv_sec h2 {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    font-size: 1.2rem;
+    color: var(--deep);
+    margin-bottom: .6rem
+}
+
+.priv_sec h2 span {
+    color: var(--teal);
+    font-weight: 800
+}
+
+.priv_sec p {
+    color: var(--steel);
+}
+
+.eyebrow {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: .9rem;
+    color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 1rem
+}
