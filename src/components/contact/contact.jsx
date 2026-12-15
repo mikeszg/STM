@@ -47,9 +47,12 @@ export default function Contact() {
           </p>
           <address>
             <a href="tel:+524421345678">+52 442 224 5156</a>
-            <span>
+            <a href="https://maps.app.goo.gl/rHpaXwE9wXmPpKDc7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               AV. Antea #1032 Interior 303 Colonia Jurica Querétaro, Querétaro, México CP 76100
-            </span>
+            </a>
             <span>
               <a href="mailto:contacto@stmc.mx">contacto@stmc.mx</a>
             </span>
