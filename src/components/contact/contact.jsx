@@ -46,11 +46,12 @@ export default function Contact() {
             tecnológicas y de infraestructura.
           </p>
           <address>
-            <a href="tel:+524421345678">+52 442 134 5678</a>
+            <a href="tel:+524421345678">+52 442 224 5156</a>
             <span>
-              Querétaro, Qro. 76000
-              <br />
-              México
+              AV. Antea #1032 Interior 303 Colonia Jurica Querétaro, Querétaro, México CP 76100
+            </span>
+            <span>
+              <a href="mailto:contacto@stmc.mx">contacto@stmc.mx</a>
             </span>
           </address>
         </div>

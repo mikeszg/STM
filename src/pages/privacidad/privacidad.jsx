@@ -43,7 +43,7 @@ const secciones = [
   ],
   [
     "Contacto",
-    "Para cualquier duda sobre estos términos puede escribirnos desde el formulario de contacto de este sitio, llamar al +52 442 224 5157 o visitarnos en Carretera 57, Km. 57 No. 14.5, Río Escondido, Nava, Coahuila.",
+    "Para cualquier duda sobre estos términos puede escribirnos desde el formulario de contacto de este sitio, llamar al +52 442 224 5156 o visitarnos en AV. Antea #1032 Interior 303 Colonia Jurica Querétaro, Querétaro, México CP 76100.",
   ],
 ];
 
